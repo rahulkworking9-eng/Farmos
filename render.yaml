@@ -5,7 +5,7 @@ services:
     plan: free
     dockerfilePath: ./docker/Dockerfile.render
     dockerContext: ./docker
-    healthCheckPath: /
+    healthCheckPath: /robots.txt
     # For production, upgrade to plan: starter and uncomment the disk below so sites/default/settings.php & uploads persist:
     # disk:
     #   name: farmos-sites
