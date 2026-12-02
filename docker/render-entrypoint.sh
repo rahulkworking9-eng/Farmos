@@ -15,11 +15,11 @@ EOF
 if [ -f /etc/apache2/mods-available/mpm_prefork.conf ]; then
   cat > /etc/apache2/mods-available/mpm_prefork.conf <<'EOF'
 <IfModule mpm_prefork_module>
-    StartServers            1
-    MinSpareServers         1
-    MaxSpareServers         2
-    MaxRequestWorkers       4
-    MaxConnectionsPerChild  100
+    StartServers            2
+    MinSpareServers         2
+    MaxSpareServers         4
+    MaxRequestWorkers       10
+    MaxConnectionsPerChild  50
 </IfModule>
 EOF
 fi
