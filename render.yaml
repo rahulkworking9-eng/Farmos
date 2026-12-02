@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: farmos-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/Dockerfile.render
+    dockerContext: ./docker
+    healthCheckPath: /
+    # For production, upgrade to plan: starter and uncomment the disk below so sites/default/settings.php & uploads persist:
+    # disk:
+    #   name: farmos-sites
+    #   mountPath: /opt/drupal/web/sites
+    #   sizeGB: 10
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: POSTGRES_HOST
+        sync: false
+      - key: POSTGRES_PORT
+        value: "5432"
+      - key: POSTGRES_DB
+        sync: false
+      - key: POSTGRES_USER
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
